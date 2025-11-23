@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Chatbot</title>
+<style>
+body{font-family:Arial;background:#e7ebf3;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.container{width:380px;background:white;padding:15px;border-radius:12px;box-shadow:0 0 15px rgba(0,0,0,0.1)}
+.messages{height:350px;overflow:auto;border:1px solid #ccc;padding:10px;border-radius:10px;margin-bottom:10px}
+.msg{padding:8px 12px;border-radius:10px;margin:6px 0;max-width:80%}
+.user{background:#1f6af2;color:#fff;margin-left:auto}
+.bot{background:#f2f2f2;color:#000;margin-right:auto}
+.input-area{display:flex;gap:8px}
+input{flex:1;padding:10px;border:1px solid #aaa;border-radius:10px}
+button{padding:10px 14px;background:#1f6af2;color:white;border:none;border-radius:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="messages" id="messages"></div>
+<div class="input-area">
+<input id="input" placeholder="Type here">
+<button onclick="send()">Send</button>
+</div>
+</div>
+
+<script>
+function append(text,cls){
+let m=document.getElementById("messages")
+let d=document.createElement("div")
+d.className="msg "+cls
+d.innerText=text
+m.appendChild(d)
+m.scrollTop=m.scrollHeight
+}
+
+function reply(text){
+text=text.toLowerCase()
+if(text.includes("hi")||text.includes("hello"))return "Hello!"
+if(text.includes("what is ai")||text.includes("define ai")||text.includes("ai meaning"))return "AI (Artificial Intelligence) is the field of computer science that builds systems able to perform tasks which normally require human intelligence."
+if(text.includes("machine learning")||text.includes("what is machine learning"))return "Machine Learning is a subfield of AI where systems learn patterns from data to make predictions or decisions."
+if(text.includes("deep learning")||text.includes("what is deep learning"))return "Deep Learning uses neural networks with many layers to learn complex patterns from large amounts of data."
+if(text.includes("chatgpt")||text.includes("gpt")||text.includes("large language model"))return "GPT models are large language models trained to generate and understand human-like text. ChatGPT is a conversational system built on such models."
+if(text.includes("how to learn ai")||text.includes("learn ai"))return "Start with Python, learn basic maths, study ML concepts and build projects using TensorFlow, PyTorch or scikit-learn."
+if(text.includes("examples of ai")||text.includes("ai examples"))return "Examples of AI include chatbots, speech recognition, recommendation systems, image recognition and autonomous cars."
+if(text.includes("bye")||text.includes("exit")||text.includes("quit"))return "Goodbye!"
+return "I don't know that yet. Ask something about AI."
+}
+
+function send(){
+let i=document.getElementById("input")
+let text=i.value.trim()
+if(!text)return
+append(text,"user")
+i.value=""
+setTimeout(()=>append(reply(text),"bot"),500)
+}
+</script>
+</body>
+</html>
+
